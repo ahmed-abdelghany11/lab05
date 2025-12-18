@@ -50,8 +50,17 @@ void touchscreen_initialize(void){
 //configuration ADC1
     CLEARBIT(AD1CON1bits.ADON);
 //Setup AN15 (X read)and An9 (Y read)as analog inputs
-    CLEARBIT(AD1PCFGLbits.PCFG15); //ana
-    
+     CLEARBIT(AD1PCFGLbits.PCFG15); //AN15 analog
+    CLEARBIT(AD1PCFGLbits.PCFG9);  //AN9 Analog
+//Basic ADC CONFIG
+    CLEARBIT(AD1CON1bits.AD12B);
+    AD1CON1bits.FORM=0;
+    AD1CON1bits.SSRC=7;
+    AD1CON2=0;
+    AD1CON3bits.ADRC= 0;
+    AD1CON3bits.SAMC =0x1F;
+    AD1CON3bits.ADCS =2;
+    SETBIT(AD1CON1bits.ADON); //enable adc
     
 }
 
